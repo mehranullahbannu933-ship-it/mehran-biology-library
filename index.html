@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#0f766e" />
+  <title>Mehran Biology Library</title>
+  <link rel="manifest" href="manifest.json" />
+  <style>
+    body{font-family:system-ui,sans-serif;margin:0;background:#f4f7f6;color:#111}
+    .top{background:#0f766e;color:#fff;padding:18px}
+    .wrap{padding:16px;max-width:680px;margin:auto}
+    .card{background:#fff;border-radius:12px;padding:16px;margin-bottom:14px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+    button,input{width:100%;padding:12px;margin-top:8px;border-radius:8px;border:1px solid #ccc;font-size:15px;box-sizing:border-box}
+    button{background:#0f766e;color:#fff;border:0;font-weight:600}
+    .locked{display:none}
+    .unlocked .locked{display:block}
+    .unlocked .paywall{display:none}
+  </style>
+</head>
+<body>
+  <div class="top">
+    <h2 style="margin:0">Mehran Biology Library</h2>
+    <small>Books & Study Notes App</small>
+  </div>
+  <div class="wrap" id="app">
+    <div class="card">
+      <h3>Free Sample</h3>
+      <p>Chapter 1 Demo Notes & MCQs yahan free hain.</p>
+    </div>
+
+    <div class="card paywall">
+      <h3>Activate Full Access (100 PKR)</h3>
+      <p>JazzCash / Easypaisa se 100 PKR bhejein aur receipt bhej kar activation code lein.</p>
+      <input id="codeInput" placeholder="Activation Code daalein" />
+      <button onclick="unlock()">Unlock App</button>
+    </div>
+
+    <div class="card locked">
+      <h3>Full Books Unlocked</h3>
+      <p>Yahan apne Google Drive ke full PDF notes/books ke links add karein.</p>
+    </div>
+  </div>
+
+  <script>
+    const VALID_CODES = ["MEHRAN100", "BIO2026"];
+    function unlock(){
+      const v = document.getElementById("codeInput").value.trim().toUpperCase();
+      if(VALID_CODES.includes(v)){
+        localStorage.setItem("mbl_active","1");
+        document.getElementById("app").classList.add("unlocked");
+      } else {
+        alert("Code invalid hai.");
+      }
+    }
+    if(localStorage.getItem("mbl_active")==="1"){
+      document.getElementById("app").classList.add("unlocked");
+    }
+    if("serviceWorker" in navigator){
+      navigator.serviceWorker.register("sw.js");
+    }
+  </script>
+</body>
+</html>
